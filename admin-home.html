@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 홈 - CNU CSE Compile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="admin-label">관리자 홈</span>
+            <h1>CNU CSE Compile | Event List</h1>
+        </div>
+        <!-- #1 [추가] 헤더 중앙 이벤트 카운트 – 설계서에는 미표기 요소 -->
+        <div class="header-center">
+            <span class="event-count">500 (45)</span>
+        </div>
+        <div class="header-right">
+            <!-- #2 [추가] 프로필 아이콘 오류 대비(placeholder/onerror) – 설계서와 다름 -->
+            <a href="admin-mypage.html" class="profile-icon">
+                <img src="images/profile-icon.png" alt="프로필" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="profile-placeholder">👤</div>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="admin-dashboard">
+            <div class="admin-actions">
+                <button class="scan-btn" onclick="location.href='qr-scanner.html'">SCAN</button>
+                <button class="create-btn" onclick="location.href='create-event.html'">CREATE</button>
+            </div>
+
+            <!-- #3 [추가] 상단 대시보드 통계 카드 – 설계서에는 직접 표기 없음 -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>오늘 행사</h3>
+                    <p class="stat-number">3</p>
+                </div>
+                <div class="stat-card">
+                    <h3>총 신청자</h3>
+                    <p class="stat-number">156</p>
+                </div>
+                <div class="stat-card">
+                    <h3>출석률</h3>
+                    <p class="stat-number">78%</p>
+                </div>
+            </div>
+
+            <div class="event-management">
+                <h2>행사 관리</h2>
+                <div class="event-cards">
+                    <!-- #4 [추가] 카드 이미지 오류 대비/placeholder – 설계서와 다름 -->
+                    <div class="event-card admin-card" onclick="location.href='applicant-status.html?id=1'">
+                        <div class="event-image">
+                            <img src="images/event1.jpg" alt="행사 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="image-placeholder">Image</div>
+                        </div>
+                        <h3 class="event-title">GOOD</h3>
+                        <!-- #5 [추가] 카드 내 수정/삭제 버튼 – 설계서에는 목록 클릭 중심 -->
+                        <div class="event-actions">
+                            <button class="edit-btn">수정</button>
+                            <button class="delete-btn">삭제</button>
+                        </div>
+                    </div>
+                    
+                    <div class="event-card admin-card" onclick="location.href='applicant-status.html?id=2'">
+                        <div class="event-image">
+                            <img src="images/event2.jpg" alt="행사 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="image-placeholder">Image</div>
+                        </div>
+                        <h3 class="event-title">Spring Festival</h3>
+                        <div class="event-actions">
+                            <button class="edit-btn">수정</button>
+                            <button class="delete-btn">삭제</button>
+                        </div>
+                    </div>
+                    
+                    <div class="event-card admin-card" onclick="location.href='applicant-status.html?id=3'">
+                        <div class="event-image">
+                            <img src="images/event3.jpg" alt="행사 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <div class="image-placeholder">Image</div>
+                        </div>
+                        <h3 class="event-title">Tech Talk</h3>
+                        <div class="event-actions">
+                            <button class="edit-btn">수정</button>
+                            <button class="delete-btn">삭제</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- #6 [추가] 최근 활동 피드 – 설계서에는 미표기 요소 -->
+            <div class="recent-activity">
+                <h2>최근 활동</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <span class="time">14:30</span>
+                        <span class="activity">홍길동님이 GOOD 행사에 참석했습니다.</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="time">14:25</span>
+                        <span class="activity">김철수님이 Spring Festival에 신청했습니다.</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="time">14:20</span>
+                        <span class="activity">새로운 행사 'Coding Contest'가 생성되었습니다.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

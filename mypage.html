@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지 - CNU CSE Compile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- #1 [추가] 마이페이지 화면 – 설계서 범위 밖의 보조 화면 -->
+    <header class="header">
+        <div class="header-left">
+            <span class="user-label">User</span>
+            <h1>CNU CSE Compile | Event List</h1>
+        </div>
+        <div class="header-center">
+            <span class="event-count">500 (45)</span>
+        </div>
+        <div class="header-right">
+            <a href="mypage.html" class="profile-icon">
+                <img src="images/profile-icon.png" alt="프로필" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="profile-placeholder">👤</div>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="mypage-container">
+            <div class="profile-section">
+                <h2>프로필 정보</h2>
+                <div class="profile-info">
+                    <div class="profile-image">
+                        <img src="images/profile-large.png" alt="프로필 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="profile-placeholder-large">👤</div>
+                    </div>
+                    <div class="profile-details">
+                        <p><strong>이름:</strong> 홍길동</p>
+                        <p><strong>학번:</strong> 2020123456</p>
+                        <p><strong>이메일:</strong> hong@example.com</p>
+                        <p><strong>전화번호:</strong> 010-1234-5678</p>
+                    </div>
+                </div>
+                <button class="edit-profile-btn">프로필 수정</button>
+            </div>
+
+            <div class="application-history">
+                <h2>신청 내역</h2>
+                <div class="history-list">
+                    <div class="history-item">
+                        <div class="event-info">
+                            <h3>GOOD 행사</h3>
+                            <p>일시: 2005/09/05 18:00</p>
+                            <p>장소: 00강의실</p>
+                        </div>
+                        <div class="status">
+                            <!-- [추가] 상태 뱃지 - 시각적 구분을 위해 배지 형태로 표시 -->
+                            <span class="status-badge approved">승인됨</span>
+                            <!-- [추가] QR 보기 버튼 - 승인된 행사의 경우 QR 코드를 바로 확인할 수 있도록 추가 -->
+                            <button class="qr-view-btn" onclick="location.href='qr-view.html?event=1'">QR보기</button>
+                        </div>
+                    </div>
+                    
+                    <div class="history-item">
+                        <div class="event-info">
+                            <h3>Spring Festival</h3>
+                            <p>일시: 2005/09/10 14:00</p>
+                            <p>장소: 대강당</p>
+                        </div>
+                        <div class="status">
+                            <span class="status-badge pending">대기중</span>
+                            <!-- [추가 기능] 비활성화 버튼 - 대기 중인 경우 QR 코드가 없으므로 
+                                 버튼을 비활성화 상태로 표시하여 사용자에게 명확한 상태를 알려줍니다. -->
+                            <button class="qr-view-btn disabled" disabled>QR보기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- [추가 섹션] 출석 현황 통계 -->
+            <!-- 설계서에는 신청 내역만 있었으나, 사용자가 자신의 전체 출석 통계를 한눈에 볼 수 있도록 
+                 출석 현황 요약 섹션을 추가했습니다. -->
+            <div class="attendance-status">
+                <h2>출석 현황</h2>
+                <div class="attendance-summary">
+                    <div class="attendance-item">
+                        <span class="label">총 신청:</span>
+                        <span class="value">5건</span>
+                    </div>
+                    <div class="attendance-item">
+                        <span class="label">참석:</span>
+                        <span class="value">3건</span>
+                    </div>
+                    <div class="attendance-item">
+                        <span class="label">참석률:</span>
+                        <span class="value">60%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

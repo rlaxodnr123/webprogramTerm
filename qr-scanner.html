@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR 스캐너 - CNU CSE Compile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="admin-label">관리자 홈</span>
+            <h1>CNU CSE Compile | Event List</h1>
+        </div>
+        <!-- #1 [추가] 헤더 중앙 이벤트 카운트 – 설계서에는 미표기 요소 -->
+        <div class="header-center">
+            <span class="event-count">500 (45)</span>
+        </div>
+        <div class="header-right">
+            <!-- #2 [추가] 프로필 아이콘 오류 대비(placeholder/onerror) – 설계서와 다름 -->
+            <a href="admin-mypage.html" class="profile-icon">
+                <img src="images/profile-icon.png" alt="프로필" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="profile-placeholder">👤</div>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="qr-scanner-container">
+            <h2>QR 코드 스캐너</h2>
+            
+            <!-- [추가 기능] 카메라 제어 버튼 -->
+            <!-- 설계서에는 기본 스캔만 있었으나, 실제 사용성을 고려하여 카메라 전환, 플래시 제어 등의 
+                 기능을 추가했습니다. -->
+            <!-- #3 [추가] 카메라 제어 버튼(전환/플래시/시작) – 설계서 기본 스캔 화면과 다름 -->
+            <div class="scanner-controls">
+                <button class="control-btn" id="switchCamera">카메라 전환</button>
+                <button class="control-btn" id="toggleFlash">플래시</button>
+                <button class="control-btn" id="startScan">스캔 시작</button>
+            </div>
+
+            <div class="scanner-view">
+                <div class="camera-container">
+                    <video id="camera" autoplay muted></video>
+                    <div class="scan-overlay">
+                        <div class="scan-frame">
+                            <div class="corner top-left"></div>
+                            <div class="corner top-right"></div>
+                            <div class="corner bottom-left"></div>
+                            <div class="corner bottom-right"></div>
+                        </div>
+                        <div class="scan-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- [추가 섹션] 스캔 결과 상세 정보 표시 -->
+            <!-- 설계서에는 기본 스캔만 있었으나, 스캔된 QR 코드의 상세 정보를 확인할 수 있도록 
+                 결과 표시 섹션을 추가했습니다. -->
+            <!-- #4 [추가] 스캔 결과 상세 정보 패널 – 설계서의 단순 상태 표시보다 확장 -->
+            <div class="scan-result">
+                <h3>스캔 결과</h3>
+                <div class="result-display">
+                    <p id="scanStatus">QR 코드를 카메라에 비춰주세요</p>
+                    <!-- [추가] 스캔된 정보 상세 표시 - 이름, 학번, 행사, 상태 등 상세 정보를 표시 -->
+                    <div id="scanInfo" class="scan-info" style="display: none;">
+                        <p><strong>이름:</strong> <span id="scannedName">-</span></p>
+                        <p><strong>학번:</strong> <span id="scannedStudentId">-</span></p>
+                        <p><strong>행사:</strong> <span id="scannedEvent">-</span></p>
+                        <p><strong>상태:</strong> <span id="scannedStatus">-</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- [추가 섹션] 스캔 로그 히스토리 -->
+            <!-- 설계서에는 실시간 스캔만 있었으나, 관리자가 스캔 이력을 추적하고 관리할 수 있도록 
+                 스캔 로그 섹션을 추가했습니다. 성공/실패 여부와 시간을 기록합니다. -->
+            <!-- #5 [추가] 스캔 로그 히스토리 – 설계서에는 미표기 요소 -->
+            <div class="scan-log">
+                <h3>스캔 로그</h3>
+                <div class="log-container">
+                    <!-- [추가] 성공/실패 상태별 색상 구분 - 시각적으로 스캔 결과를 구분하기 위해 클래스 추가 -->
+                    <div class="log-item success">
+                        <span class="time">14:30:15</span>
+                        <span class="result">성공</span>
+                        <span class="info">홍길동 (2020123456) - GOOD 행사</span>
+                    </div>
+                    <div class="log-item success">
+                        <span class="time">14:28:42</span>
+                        <span class="result">성공</span>
+                        <span class="info">김철수 (2020123457) - Spring Festival</span>
+                    </div>
+                    <div class="log-item error">
+                        <span class="time">14:25:18</span>
+                        <span class="result">실패</span>
+                        <span class="info">유효하지 않은 QR 코드</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scanner-actions">
+                <button class="btn-secondary" onclick="location.href='admin-home.html'">뒤로가기</button>
+                <!-- #6 [추가] 로그 지우기 버튼 – 설계서에는 미표기 요소 -->
+                <button class="btn-primary" id="clearLog">로그 지우기</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- #7 [추가] JS: 카메라 접근/로그 초기화 – 설계서에는 동작 상세 미표기 -->
+    <script>
+        // #8 [추가] 카메라 접근 및 스트림 시작
+        document.getElementById('startScan').addEventListener('click', function() {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(function(stream) {
+                    const video = document.getElementById('camera');
+                    video.srcObject = stream;
+                })
+                .catch(function(err) {
+                    console.log('카메라 접근 실패:', err);
+                });
+        });
+
+        // #9 [추가] 로그 초기화 기능
+        document.getElementById('clearLog').addEventListener('click', function() {
+            const logContainer = document.querySelector('.log-container');
+            logContainer.innerHTML = '<p class="no-logs">로그가 없습니다.</p>';
+        });
+    </script>
+</body>
+</html>

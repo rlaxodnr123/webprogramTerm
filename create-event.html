@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>행사 생성 - CNU CSE Compile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="admin-label">관리자 홈</span>
+            <h1>CNU CSE Compile | Event List</h1>
+        </div>
+        <!-- #1 [추가] 헤더 중앙 이벤트 카운트 – 설계서에는 미표기 요소 -->
+        <div class="header-center">
+            <span class="event-count">500 (45)</span>
+        </div>
+        <div class="header-right">
+            <!-- #2 [추가] 프로필 아이콘 오류 대비(placeholder/onerror) – 설계서와 다름 -->
+            <a href="admin-mypage.html" class="profile-icon">
+                <img src="images/profile-icon.png" alt="프로필" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="profile-placeholder">👤</div>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="create-event-container">
+            <h2>새 행사 생성</h2>
+            
+            <form class="create-event-form" action="admin-home.html" method="post">
+                <div class="form-section">
+                    <h3>기본 정보</h3>
+                    <div class="form-group">
+                        <label for="eventTitle">행사 제목</label>
+                        <input type="text" id="eventTitle" name="eventTitle" placeholder="행사 제목을 입력하세요" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDate">일시</label>
+                        <input type="datetime-local" id="eventDate" name="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventLocation">장소</label>
+                        <input type="text" id="eventLocation" name="eventLocation" placeholder="행사 장소를 입력하세요" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventDescription">상세 설명</label>
+                        <textarea id="eventDescription" name="eventDescription" placeholder="행사에 대한 상세 설명을 입력하세요" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <!-- [추가 섹션] 신청 폼 커스터마이징 기능 -->
+                <!-- 설계서에는 기본 정보 입력만 있었으나, 구현 시 각 행사마다 다른 신청 필드를 
+                     추가할 수 있도록 동적 필드 추가 기능을 구현했습니다. -->
+                <!-- #3 [추가] 신청 폼 커스터마이징 섹션 – 설계서에는 기본 입력만 존재 -->
+                <div class="form-section">
+                    <h3>신청 폼 설정</h3>
+                    <div class="form-fields">
+                        <!-- #4 [추가] 필수 필드 뱃지 표기 – 설계서 대비 가시성 강화 -->
+                        <div class="field-item">
+                            <div class="form-group">
+                                <label>이름</label>
+                                <input type="text" value="이름" readonly>
+                                <span class="field-type">필수</span>
+                            </div>
+                        </div>
+                        <div class="field-item">
+                            <div class="form-group">
+                                <label>학번</label>
+                                <input type="text" value="학번" readonly>
+                                <span class="field-type">필수</span>
+                            </div>
+                        </div>
+                        <div class="field-item">
+                            <div class="form-group">
+                                <label>전화번호</label>
+                                <input type="text" value="전화번호" readonly>
+                                <span class="field-type">필수</span>
+                            </div>
+                        </div>
+                        <div class="field-item">
+                            <div class="form-group">
+                                <label>이메일</label>
+                                <input type="text" value="이메일" readonly>
+                                <span class="field-type">필수</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- #5 [추가] 동적 필드 추가 기능 – 설계서 미포함 기능 -->
+                    <div class="add-field-section">
+                        <h4>추가 필드</h4>
+                        <div class="add-field-controls">
+                            <select id="fieldType">
+                                <option value="text">텍스트</option>
+                                <option value="number">숫자</option>
+                                <option value="email">이메일</option>
+                                <option value="tel">전화번호</option>
+                                <option value="textarea">긴 텍스트</option>
+                                <option value="select">선택박스</option>
+                                <option value="checkbox">체크박스</option>
+                            </select>
+                            <input type="text" id="fieldLabel" placeholder="필드 라벨">
+                            <button type="button" class="add-field-btn">필드 추가</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- #6 [추가] 행사 고급 설정(최대 인원/마감일/공개 여부) – 설계서에는 미표기 옵션 -->
+                <div class="form-section">
+                    <h3>행사 설정</h3>
+                    <!-- [추가] 최대 참가자 수 제한 - 행사 규모 조절을 위한 기능 -->
+                    <div class="form-group">
+                        <label for="maxParticipants">최대 참가자 수</label>
+                        <input type="number" id="maxParticipants" name="maxParticipants" placeholder="제한 없음" min="1">
+                    </div>
+                    <!-- [추가] 신청 마감일 설정 - 마감일을 명시적으로 관리하기 위한 기능 -->
+                    <div class="form-group">
+                        <label for="registrationDeadline">신청 마감일</label>
+                        <input type="datetime-local" id="registrationDeadline" name="registrationDeadline">
+                    </div>
+                    <!-- [추가] 공개/비공개 설정 - 행사 공개 여부를 선택할 수 있는 옵션 -->
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="isPublic" name="isPublic" checked>
+                        <label for="isPublic">공개 행사</label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="location.href='admin-home.html'">취소</button>
+                    <button type="submit" class="btn-primary">행사 생성</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

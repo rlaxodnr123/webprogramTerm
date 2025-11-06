@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>행사 상세 - CNU CSE Compile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="user-label">User</span>
+            <h1>CNU CSE Compile | Event List</h1>
+        </div>
+        <!-- #1 [추가] 헤더 중앙 이벤트 카운트 – 설계서에는 미표기 요소 -->
+        <div class="header-center">
+            <span class="event-count">500 (45)</span>
+        </div>
+        <div class="header-right">
+            <!-- #2 [추가] 프로필 아이콘 오류 대비(placeholder/onerror) – 설계서와 다름 -->
+            <a href="mypage.html" class="profile-icon">
+                <img src="images/profile-icon.png" alt="프로필" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="profile-placeholder">👤</div>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="event-detail-container">
+            <div class="event-detail-left">
+                <!-- #3 [추가] 이미지 placeholder 및 오류 처리 – 설계서에는 정적 이미지 -->
+                <div class="event-image-large">
+                    <img src="images/event-detail.jpg" alt="행사 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="image-placeholder">Image</div>
+                </div>
+            </div>
+            
+            <div class="event-detail-right">
+                <div class="event-info">
+                    <h2 class="event-name">이벤트명 ~~</h2>
+                    <div class="event-details">
+                        <p><strong>일시:</strong> 2005/09/05 18:00</p>
+                        <p><strong>장소:</strong> 00강의실</p>
+                        <p><strong>링크:</strong> <a href="http://www.instagram.com/cnu_cse" target="_blank">http://www.instagram.com/cnu_cse</a></p>
+                        <p><strong>상세설명:</strong> 상세설명 내용이 들어갑니다. 이 행사는 컴퓨터공학과 학생들을 위한 특별한 이벤트입니다. 다양한 활동과 네트워킹 기회가 제공됩니다.</p>
+                    </div>
+                    <!-- #4 [수정] 신청 UX: 별도 페이지 → 모달 신청 폼으로 변경 -->
+                    <button class="apply-btn" onclick="openApplicationForm()">신청하기</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- #5 [추가] 신청 모달 섹션 – 설계서에는 별도 신청 화면 구성 -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>행사명</h3>
+                <span class="close" onclick="closeApplicationForm()">&times;</span>
+            </div>
+            <form class="application-form" action="qr-issue.html" method="post">
+                <div class="form-group">
+                    <input type="text" id="applicantName" name="applicantName" placeholder="이름" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="applicantStudentId" name="applicantStudentId" placeholder="학번" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="applicantPhone" name="applicantPhone" placeholder="010-0000-0000" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="applicantEmail" name="applicantEmail" placeholder="이메일" required>
+                </div>
+                <button type="submit" class="submit-btn">제출</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openApplicationForm() {
+            document.getElementById('applicationModal').style.display = 'block';
+        }
+
+        function closeApplicationForm() {
+            document.getElementById('applicationModal').style.display = 'none';
+        }
+
+        // #6 [추가] 모달 외부 클릭 시 닫기 – 설계서 미표기 동작
+        window.onclick = function(event) {
+            const modal = document.getElementById('applicationModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

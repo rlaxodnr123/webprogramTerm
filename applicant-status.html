@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신청자 현황 - CNU CSE Compile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <!-- #0 [추가] 좌측 '관리자 홈' 배지 – 설계서 헤더 표기 단순화와 다름 -->
+            <span class="admin-label">관리자 홈</span>
+            <h1>CNU CSE Compile | Event List</h1>
+        </div>
+        <!-- #1 [추가] 헤더 중앙 이벤트 카운트 – 설계서에는 미표기 요소 -->
+        <div class="header-center">
+            <span class="event-count">500 (45)</span>
+        </div>
+        <div class="header-right">
+            <!-- #2 [추가] 프로필 아이콘 오류 대비(placeholder/onerror) – 설계서와 다름 -->
+            <a href="admin-mypage.html" class="profile-icon">
+                <img src="images/profile-icon.png" alt="프로필" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="profile-placeholder">👤</div>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="applicant-status-container">
+            <div class="event-info-section">
+                <!-- #3 [추가] 행사 이미지 placeholder 및 오류 처리 – 설계서에는 정적 이미지만 표시 -->
+                <div class="event-image-large">
+                    <img src="images/event-detail.jpg" alt="행사 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="image-placeholder">Image</div>
+                </div>
+                <div class="event-details">
+                    <h2>GOOD 행사</h2>
+                    <!-- #4 [추가] 신청/출석 통계 항목 – 설계서에는 일시/장소만 표기 -->
+                    <p><strong>일시:</strong> 2005/09/05 18:00</p>
+                    <p><strong>장소:</strong> 00강의실</p>
+                    <p><strong>신청자 수:</strong> 45명</p>
+                    <p><strong>출석자 수:</strong> 32명</p>
+                    <p><strong>출석률:</strong> 71%</p>
+                </div>
+            </div>
+
+            <div class="applicant-table-section">
+                <!-- #5 [추가] 검색/필터/CSV 컨트롤 – 설계서에는 테이블만 존재 -->
+                <div class="table-controls">
+                    <div class="search-filter">
+                        <input type="text" id="searchInput" placeholder="이름 또는 학번으로 검색">
+                        <button class="search-btn">검색</button>
+                    </div>
+                    <div class="filter-options">
+                        <select id="statusFilter">
+                            <option value="all">전체</option>
+                            <option value="attended">출석</option>
+                            <option value="absent">미출석</option>
+                        </select>
+                        <!-- #6 [추가] CSV 내보내기 버튼 – 설계서 미표기 기능 -->
+                        <button class="export-btn">CSV 내보내기</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="applicant-table">
+                        <thead>
+                            <tr>
+                                <th>번호</th>
+                                <th>이름</th>
+                                <th>학번</th>
+                                <th>전화번호</th>
+                                <th>이메일</th>
+                                <th>신청일시</th>
+                                <th>출석상태</th>
+                                <th>출석시간</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- #7 [추가] 상태별 행 클래스/뱃지 – 설계서에는 단순 텍스트 표기 -->
+                            <tr class="attended">
+                                <td>1</td>
+                                <td>홍길동</td>
+                                <td>2020123456</td>
+                                <td>010-1234-5678</td>
+                                <td>hong@example.com</td>
+                                <td>2025-01-15 10:30</td>
+                                
+                                <td><span class="status-badge attended">출석</span></td>
+                                <td>14:30:15</td>
+                            </tr>
+                            <tr class="attended">
+                                <td>2</td>
+                                <td>김철수</td>
+                                <td>2020123457</td>
+                                <td>010-2345-6789</td>
+                                <td>kim@example.com</td>
+                                <td>2025-01-15 11:15</td>
+                                <td><span class="status-badge attended">출석</span></td>
+                                <td>14:28:42</td>
+                            </tr>
+                            <tr class="absent">
+                                <td>3</td>
+                                <td>이영희</td>
+                                <td>2020123458</td>
+                                <td>010-3456-7890</td>
+                                <td>lee@example.com</td>
+                                <td>2025-01-15 12:00</td>
+                                <td><span class="status-badge absent">미출석</span></td>
+                                
+                                <td>-</td>
+                            </tr>
+                            <tr class="attended">
+                                <td>4</td>
+                                <td>박민수</td>
+                                <td>2020123459</td>
+                                <td>010-4567-8901</td>
+                                <td>park@example.com</td>
+                                <td>2025-01-15 13:20</td>
+                                <td><span class="status-badge attended">출석</span></td>
+                                <td>14:25:18</td>
+                            </tr>
+                            <tr class="absent">
+                                <td>5</td>
+                                <td>정수진</td>
+                                <td>2020123460</td>
+                                <td>010-5678-9012</td>
+                                <td>jung@example.com</td>
+                                <td>2025-01-15 14:10</td>
+                                <td><span class="status-badge absent">미출석</span></td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- #8 [추가] 하단 요약 통계 – 설계서에는 없음 -->
+                <div class="table-summary">
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <span class="label">총 신청자:</span>
+                            <span class="value">45명</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">출석:</span>
+                            <span class="value attended">32명</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">미출석:</span>
+                            <span class="value absent">13명</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">출석률:</span>
+                            <span class="value">71%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- #9 [추가] 행사 관리 버튼 세트 – 설계서에는 미표기 요소 -->
+            <div class="event-controls">
+                <h3>행사 관리</h3>
+                <div class="control-buttons">
+                    <button class="btn-secondary">행사 수정</button>
+                    <button class="btn-danger">행사 삭제</button>
+                    <button class="btn-primary">QR 스캐너 열기</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

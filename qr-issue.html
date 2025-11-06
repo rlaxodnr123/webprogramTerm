@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR 발급 - CNU CSE Compile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="user-label">User</span>
+            <h1>CNU CSE Compile | Event List</h1>
+        </div>
+        <div class="header-center">
+            <span class="event-count">500 (45)</span>
+        </div>
+        <div class="header-right">
+            <a href="mypage.html" class="profile-icon">
+                <img src="images/profile-icon.png" alt="프로필" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="profile-placeholder">👤</div>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="qr-issue-container">
+            <div class="success-message">
+                <h2>신청이 완료되었습니다!</h2>
+                <p>아래 QR코드를 행사 당일 제시해주세요.</p>
+            </div>
+            
+            <div class="qr-code-container">
+                <div class="qr-code">
+                    <img src="images/qr-code.png" alt="QR 코드" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="qr-placeholder">QR</div>
+                </div>
+            </div>
+            
+            <!-- [추가 섹션] 할인 정보 및 안내 문구 -->
+            <!-- 설계서에는 QR 코드만 표시되었으나, 사용자에게 혜택 정보와 주의사항을 안내하기 위해 
+                 할인 정보 및 안내 문구 섹션을 추가했습니다. -->
+            <!-- #1 [추가] 할인/안내 섹션 – 설계서의 QR 발급 화면에는 미표기 요소 -->
+            <div class="discount-info">
+                <!-- [추가] 할인 정보 표시 - 설계서에는 없었으나 사용자에게 혜택을 명시적으로 알리기 위해 추가 -->
+                <p class="discount-text">10% 할인</p>
+                <!-- [추가] 안내 문구 - QR 코드 사용 시 주의사항을 안내하는 문구 -->
+                <div class="info-lines">
+                    <p>• QR코드는 행사 당일만 유효합니다</p>
+                    <p>• QR코드를 분실하지 않도록 주의해주세요</p>
+                    <p>• 행사 시작 30분 전까지 도착해주세요</p>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="location.href='user-home.html'">홈으로</button>
+                <button class="btn-primary" onclick="location.href='mypage.html'">마이페이지</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

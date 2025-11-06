@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사용자 홈 - CNU CSE Compile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="user-label">User</span>
+            <h1>CNU CSE Compile | Event List</h1>
+        </div>
+        <!-- [추가] 헤더 중앙 통계 - 설계서에는 없었으나 사용자가 전체 행사 현황을 확인할 수 있도록 추가 -->
+        <!-- #1 [추가] 헤더 중앙 이벤트 카운트 – 설계서에는 미표기 요소 -->
+        <div class="header-center">
+            <span class="event-count">500 (45)</span>
+        </div>
+        <div class="header-right">
+            <!-- #2 [추가] 프로필 아이콘 오류 대비(placeholder/onerror) – 설계서와 다름 -->
+            <a href="mypage.html" class="profile-icon">
+                <img src="images/profile-icon.png" alt="프로필" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="profile-placeholder">👤</div>
+            </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="event-list-container">
+            <h2>행사 목록</h2>
+            
+            <!-- #3 [수정] 목록 표현: 단일 그리드 → 탭형(현재/예정/지난)으로 변경 -->
+            <div class="event-tabs">
+                <button class="tab-btn active" onclick="showTab('current')">현재 행사</button>
+                <button class="tab-btn" onclick="showTab('upcoming')">예정 행사</button>
+                <button class="tab-btn" onclick="showTab('past')">지난 행사</button>
+            </div>
+
+            <!-- 현재 행사 탭 -->
+            <div id="current-events" class="tab-content active">
+                <div class="event-cards">
+                    <div class="event-card-cinecube" onclick="location.href='event-detail.html?id=1'">
+                        <div class="event-image-wrapper">
+                            <div class="event-image">
+                                <img src="images/event1.jpg" alt="행사 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-placeholder">Image</div>
+                            </div>
+                            <div class="event-overlay">
+                                <div class="event-info-overlay">
+                                    <h3 class="event-title">GOOD</h3>
+                                    <p class="event-date">2005/09/05 18:00</p>
+                                    <p class="event-location">00강의실</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- #4 [추가] 카드 하단 액션(행사정보/신청하기) – 설계서에는 썸네일+제목 중심 -->
+                        <div class="event-card-actions">
+                            <button class="btn-info" onclick="event.stopPropagation(); location.href='event-detail.html?id=1'">행사정보</button>
+                            <button class="btn-book" onclick="event.stopPropagation(); location.href='event-detail.html?id=1'">신청하기</button>
+                        </div>
+                    </div>
+                    
+                    <div class="event-card-cinecube" onclick="location.href='event-detail.html?id=2'">
+                        <div class="event-image-wrapper">
+                            <div class="event-image">
+                                <img src="images/event2.jpg" alt="행사 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-placeholder">Image</div>
+                            </div>
+                            <div class="event-overlay">
+                                <div class="event-info-overlay">
+                                    <h3 class="event-title">Spring Festival</h3>
+                                    <p class="event-date">2005/09/10 14:00</p>
+                                    <p class="event-location">대강당</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="event-card-actions">
+                            <button class="btn-info" onclick="event.stopPropagation(); location.href='event-detail.html?id=2'">행사정보</button>
+                            <button class="btn-book" onclick="event.stopPropagation(); location.href='event-detail.html?id=2'">신청하기</button>
+                        </div>
+                    </div>
+                    
+                    <div class="event-card-cinecube" onclick="location.href='event-detail.html?id=3'">
+                        <div class="event-image-wrapper">
+                            <div class="event-image">
+                                <img src="images/event3.jpg" alt="행사 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-placeholder">Image</div>
+                            </div>
+                            <div class="event-overlay">
+                                <div class="event-info-overlay">
+                                    <h3 class="event-title">Tech Talk</h3>
+                                    <p class="event-date">2005/09/15 19:00</p>
+                                    <p class="event-location">00강의실</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="event-card-actions">
+                            <button class="btn-info" onclick="event.stopPropagation(); location.href='event-detail.html?id=3'">행사정보</button>
+                            <button class="btn-book" onclick="event.stopPropagation(); location.href='event-detail.html?id=3'">신청하기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 예정 행사 탭 -->
+            <div id="upcoming-events" class="tab-content">
+                <div class="event-cards">
+                    <div class="event-card-cinecube" onclick="location.href='event-detail.html?id=4'">
+                        <div class="event-image-wrapper">
+                            <div class="event-image">
+                                <img src="images/event4.jpg" alt="행사 이미지" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-placeholder">Image</div>
+                            </div>
+                            <div class="event-overlay">
+                                <div class="event-info-overlay">
+                                    <h3 class="event-title">Coding Contest</h3>
+                                    <p class="event-date">2005/10/01 10:00</p>
+                                    <p class="event-location">00강의실</p>
+                                    <span class="event-badge">상영 예정</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="event-card-actions">
+                            <button class="btn-info" onclick="event.stopPropagation(); location.href='event-detail.html?id=4'">행사정보</button>
+                            <button class="btn-book disabled" disabled>신청하기</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 지난 행사 탭 -->
+            <div id="past-events" class="tab-content">
+                <div class="event-cards">
+                    <p class="empty-message">지난 행사가 없습니다.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showTab(tabName) {
+            // 모든 탭 콘텐츠 숨기기
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // 모든 탭 버튼 비활성화
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 선택된 탭 표시
+            if (tabName === 'current') {
+                document.getElementById('current-events').classList.add('active');
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            } else if (tabName === 'upcoming') {
+                document.getElementById('upcoming-events').classList.add('active');
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            } else if (tabName === 'past') {
+                document.getElementById('past-events').classList.add('active');
+                document.querySelectorAll('.tab-btn')[2].classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
